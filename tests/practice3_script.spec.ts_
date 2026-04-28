@@ -1,0 +1,14 @@
+import { test, expect } from '@playwright/test';
+
+test('Пошук на сайті React Legacy', async ({ page }) => {
+    await page.goto('https://uk.legacy.reactjs.org/');
+
+    const searchById = page.locator('#algolia-doc-search-error');
+    const searchByRole = page.getByRole('combobox', { name: 'Пошук документів' });
+
+    await expect(searchById).toBeVisible();
+    await expect(searchByRole).toBeVisible();
+
+    await searchByRole.fill('Playwright automation');
+    await searchByRole.press('Enter');
+});
